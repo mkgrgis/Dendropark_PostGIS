@@ -2,11 +2,10 @@ create schema "Бирюлёвский дендропарк: ВикиСклад";
 
 -- Отвечает долго
 set http.curlopt_timeout_msec = 2000000;
-
 -- Получение данных без промежуточных утилит
 create materialized view "Бирюлёвский дендропарк: ВикиСклад"."Wikimap" as
 with c as (
-	select urlencode('Biryulyovskiy_Arboretum') c
+	select urlencode('Biryulyovo_dendrological_park') c
 ),
 url as (
 	select 'https://wikimap.toolforge.org/api.php?cat='

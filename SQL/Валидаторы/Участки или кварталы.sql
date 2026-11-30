@@ -46,13 +46,13 @@ select distinct
        true "проект 1996 П2",
        "НомерКв" "Уч."
   from "Бирюлёвский дендропарк: проект 1997"."Приложение №2" п
-)/* ,
+) ,
 p1997p3 as (
 select distinct
        true "проект 1996 П3",
        "НомерКв" "Уч."
-  from "Бирюлёвский дендропарк: проект 1997"."Приложение №3" п
-) */,
+  from "Бирюлёвский дендропарк: проект 1997"."Приложение №3 адреса" п
+),
 fto as (
 select distinct
        true "таблички ОСМ",
@@ -79,8 +79,8 @@ select *
  using ("Уч.")
   full outer join p1997p2
  using ("Уч.")
-/*  full outer join p1997p3
- using ("Уч.") */
+  full outer join p1997p3
+ using ("Уч.")
   full outer join fto
  using ("Уч.")
   full outer join ftw

@@ -14,4 +14,4 @@ select ST_Union(geom) geom,
   select wo.*, wd.*
     from wo
     full join "Бирюлёвский дендропарк: WikiData"."Водоёмы" wd
-      on wo."WikidataQ" = wd."Объект Q" 
+      on wo."WikidataQ" = wd."Объект Q";

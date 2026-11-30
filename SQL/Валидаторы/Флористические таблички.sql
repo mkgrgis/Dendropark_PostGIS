@@ -1,4 +1,4 @@
-refresh materialized view "Бирюлёвский дендропарк: Википедия"."Флористические таблички";
+refresh materialized view "Бирюлёвский дендропарк: Википедия".wget;
 
 -- Числа табличек по разным источникам
 select count (*) число, 'OSM' тип
@@ -81,6 +81,7 @@ select o.название "OSM назв",
        )
 order by создано asc;
 
+-- соотнесение
 with b as (
 select "Адрес",
        unnest(string_to_array(e."Подтв. 1978/2016", E'\n')) t
