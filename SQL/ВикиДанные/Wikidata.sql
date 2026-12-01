@@ -35,7 +35,7 @@ element as (
 select json_array_elements(j_r) j
   from wikidata_json
 )
-select split_part(j -> 'элемент' ->> 'value', '/', -1) "Q",
+select split_part(j -> 'элемент' ->> 'value', '/', -1)::varchar(64) "Q",
        j -> 'элементLabel' ->> 'xml:lang' "язык",
        j -> 'элементLabel' ->> 'value' "название",
        j -> 'типДорогиLabel' ->> 'value' "тип",
@@ -73,7 +73,7 @@ element as (
 select json_array_elements(j_r) j
   from wikidata_json
 )
-select split_part(j -> 'элемент' ->> 'value', '/', -1) "Объект Q",
+select split_part(j -> 'элемент' ->> 'value', '/', -1)::varchar(64) "Объект Q",
        j -> 'типLabel' ->> 'value' "Тип",
        split_part(j -> 'тип' ->> 'value', '/', -1) "Тип Q",
        (j -> '№' ->> 'value') "№ в ОКН",
@@ -106,7 +106,7 @@ select json_array_elements(j_r) j
   from wikidata_json
 )
 -- ?элемент ?элементLabel ?№ ?картинка ?категория ?в_составе
-select split_part(j -> 'элемент' ->> 'value', '/', -1) "Объект Q",
+select split_part(j -> 'элемент' ->> 'value', '/', -1)::varchar(64) "Объект Q",
        split_part(j -> 'в_составе' ->> 'value', '/', -1) "Надобъект Q",
        j -> 'элементLabel' ->> 'value' "Объект",
        j -> 'в_составеLabel' ->> 'value' "Надобъект",
@@ -141,7 +141,7 @@ select json_array_elements(j_r) j
   from wikidata_json
 )
 -- ?элемент ?элементLabel ?№ ?картинка ?категория ?в_составе
-select split_part(j -> 'элемент' ->> 'value', '/', -1) "Объект Q",
+select split_part(j -> 'элемент' ->> 'value', '/', -1)::varchar(64) "Объект Q",
        j -> 'элементLabel' ->> 'value' "Объект",
        (j -> '№' ->> 'value') "№ в ОКН",
        replace(j -> 'элемент' ->> 'value', 'http://', 'https://') "Объект URL",
@@ -156,7 +156,7 @@ select d.*
   from "Бирюлёвский дендропарк: WikiData"."Дорожно-тропиночная сеть" d
  where "№" is not null or "Q полной аллеи" is not null;
 
--- drop materialized view "Бирюлёвский дендропарк: WikiData"."Водоёмы";
+-- drop materialized view "Бирюлёвский дендропарк: WikiData"."Водоёмы" cascade;
 create materialized view "Бирюлёвский дендропарк: WikiData"."Водоёмы" as
 with wikidata_json as (
 select
@@ -184,7 +184,7 @@ select json_array_elements(j_r) j
   from wikidata_json
 )
 -- ?элемент ?элементLabel ?№ ?картинка ?категория ?в_составе
-select split_part(j -> 'элемент' ->> 'value', '/', -1) "Объект Q",
+select split_part(j -> 'элемент' ->> 'value', '/', -1)::varchar(64) "Объект Q",
        j -> 'элементLabel' ->> 'value' "Объект",
        (j -> '№' ->> 'value') "№ в ОКН",
        replace(j -> 'элемент' ->> 'value', 'http://', 'https://') "Объект URL",

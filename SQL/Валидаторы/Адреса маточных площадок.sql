@@ -133,6 +133,7 @@ select *
        )
 ;
 
+-- drop view "Бирюлёвский дендропарк"."№№ пл. сводка адресов";
 create or replace view "Бирюлёвский дендропарк"."№№ пл. сводка адресов" as
 with w as (
 select true wiki,

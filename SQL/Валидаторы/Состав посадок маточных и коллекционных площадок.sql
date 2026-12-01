@@ -132,7 +132,6 @@ select *
 ;
 
 create or replace view "Бирюлёвский дендропарк"."№№ пл. сводка адресов" as
-
 with w as (
 select true wiki,
        "Уч." "Уч. w",
@@ -177,8 +176,8 @@ select distinct
   from "Бирюлёвский дендропарк: Википедия"."Флористические таблички"
  where "№" is not null
 )
-select regexp_substr("Адрес", '^\d+(?=×)')::int2,
-       regexp_substr("Адрес", '(?<=×\D?)\d+')::int2,
+select -- regexp_substr("Адрес", '^\d+(?=×)')::int2,
+       -- regexp_substr("Адрес", '(?<=×\D?)\d+')::int2,
        * 
   from w
   full outer join p
