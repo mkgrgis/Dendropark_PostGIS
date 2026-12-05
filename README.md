@@ -6,18 +6,21 @@
 ## Подготовка базы данных
 1. Установите любую версию PostgreSQL 16+ и преобразователь данных [osmium](https://github.com/joto/osmium). Например, из пакетов deb используя программу `apt`. Типичные названия пакетов `postgresql-19` и `osmium-tool` соотвественно.
 
-Полный список зависимостей
-`apt install -y git make gcc pkg-config libzip-dev libxml2-dev pkg-config postgresql-server-dev-19 libpq-dev osmium-tool`
+Полный список зависимостей компиляции
+`apt install -y git make gcc pkg-config libzip-dev libxml2-dev pkg-config postgresql-server-dev-19 libpq-dev`
 
-`git` - для копирования репозитоия `git clone https://github.com/mkgrgis/Dendropark_PostGIS.git; cd Dendropark_PostGIS` и инициализации подмодулей `git submodule init`
-`make` - для сборки раширений для PostgreSQL, запрашивающих данных из ods файла и Википедии
-`gcc` - для компиляции на языке Си раширений для PostgreSQL, запрашивающих данных из ods файла и Википедии
-`pkg-config` - диспетчер пакетов языка Си для определения положения существующих библиотек
-`libzip-dev` - библиотека алгоритмов архивного формата zip - для раширения, запрашивающего данные из ods файла
-`libxml2-dev` - библиотека XML - для раширения, запрашивающего данные из ods файла
-`postgresql-server-dev-19` - серверная библиотека PostgreSQL для любых расширений
-`libpq-dev` - клиентская библиотека PostgreSQL для любых расширений
-`osmium-tool` - программа преобразования OpenStreetMap XML в формат данных PostGIS
+- `git` - для копирования репозитоия `git clone https://github.com/mkgrgis/Dendropark_PostGIS.git; cd Dendropark_PostGIS` и инициализации подмодулей `git submodule init`
+- `make` - для сборки раширений для PostgreSQL, запрашивающих данных из ods файла и Википедии
+- `gcc` - для компиляции на языке Си раширений для PostgreSQL, запрашивающих данных из ods файла и Википедии
+- `pkg-config` - диспетчер пакетов языка Си для определения положения существующих библиотек
+- `libzip-dev` - библиотека алгоритмов архивного формата zip - для раширения, запрашивающего данные из ods файла
+- `libxml2-dev` - библиотека XML - для раширения, запрашивающего данные из ods файла
+- `postgresql-server-dev-19` - серверная библиотека PostgreSQL для любых расширений
+- `libpq-dev` - клиентская библиотека PostgreSQL для любых расширений
+
+Полный список пакетных зависимостей для PostgreSQL
+`apt install -y  postgresql-19 postgresql-client-19 postgresql-19-http postgresql-19-mysql-fdw postgresql-19-postgis3 postgresql-19-semver postgresql-contrib-19 osmium-tool`
+- `osmium-tool` - программа преобразования OpenStreetMap XML в формат данных PostGIS
 
 2. Создайте пользователя и базу данных для размещения геоданных
 ```bash
