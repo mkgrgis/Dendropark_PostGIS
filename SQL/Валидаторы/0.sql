@@ -1,1 +1,1 @@
-create schema "Бирюлёвский дендропарк";
+create schema if not exists "Бирюлёвский дендропарк";

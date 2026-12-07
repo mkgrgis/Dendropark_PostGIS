@@ -7,7 +7,7 @@
 
 # Обновление данных в PostGIS по блоку скачиваемых данных
 [ ! -f 'postgres.url' ] && [ -z "$PGPASSWORD" ] && echo "✘ postgres.url" && exit;
-pgurl=$(cat 'postgres.url');
+[ -f 'postgres.url' ] && pgurl=$(cat 'postgres.url');
 r=$(echo "select '+';" | psql -A -t -q "$pgurl");
 [ "$r" != "+" ] && echo "$r" && echo "✘ PostgreSQL URL ??? $pgurl" && exit 100;
 
