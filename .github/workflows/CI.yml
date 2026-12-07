@@ -57,13 +57,13 @@ jobs:
         run: bash test/db_init.sh '${{ env.PGDATABASE }}' '${{ env.PGUSER }}' '${{ env.PGPASSWORD }}';
 
       - name: Загрузка постоянных данных из документации
-        run: bash test/load_static.sh;
+        run: bash SQL/1941+1965+1997+паспортОКН→БД.sh;
 
       - name: Загрузка данных OSM
-        run: bash test/load_osm.sh;
+        run: bash SQL/OSM→БД.sh;
 
       - name: Загрузка прочих данных
-        run: bash test/load.sh;
+        run: bash SQL/PastVu+ВикиДанные+ВикиСклад+МосковскиеПарки+валидаторы→БД.sh;
 
       - name: Проверка итогового запроса
         run: bash test/control.sh ${{ env.test_schema }}
