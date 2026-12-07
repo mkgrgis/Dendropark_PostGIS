@@ -41,7 +41,7 @@ select (a."JSON" ->> 'cid'::text)::integer AS cid,
   from json_table a;
 
 -- Может отвечать долго, хотя обычно в 5 секунд укладывается с запасом
-set http.curlopt_timeout_msec = 20000;
+set http.timeout_msec = 20000;
 
 -- Исторические фотографии в границах парка
 create materialized view "Бирюлёвский дендропарк: PastVu"."PastVu парк ∀"

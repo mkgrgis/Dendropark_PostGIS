@@ -1,7 +1,7 @@
 create schema "Бирюлёвский дендропарк: WikiData";
 
 -- Может отвечать долго, хотя обычно в 5 секунд укладывается с запасом
-set http.curlopt_timeout_msec = 200000;
+set http.timeout_msec = 200000;
 
 -- drop materialized view "Бирюлёвский дендропарк: WikiData"."Дорожно-тропиночная сеть" cascade;
 create materialized view "Бирюлёвский дендропарк: WikiData"."Дорожно-тропиночная сеть" as

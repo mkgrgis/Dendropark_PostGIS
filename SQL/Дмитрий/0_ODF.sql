@@ -14,7 +14,7 @@ create table "Бирюлёвский дендропарк: Дмитрий".ods (
 
 -- truncate table "Бирюлёвский дендропарк: Дмитрий"."ods";
 -- Запись очередного ods документа, может отвечать долго, хотя обычно в 5 секунд укладывается с запасом
-set http.curlopt_timeout_msec = 200000;
+set http.timeout_msec = 200000;
 insert into "Бирюлёвский дендропарк: Дмитрий"."ods" (ods, url)
 with url as (select 'https://moscowparks.narod.ru/docs/explication.ods' url)
 select text_to_bytea(content), url.url

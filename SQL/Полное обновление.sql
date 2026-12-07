@@ -30,7 +30,7 @@ refresh materialized view "Бирюлёвский дендропарк: Дмит
 
 -- Викисклад
 -- Отвечает долго
-set http.curlopt_timeout_msec = 200000;
+set http.timeout_msec = 200000;
 refresh materialized view "Бирюлёвский дендропарк: ВикиСклад"."Wikimap";
 
 -- Паспорт ОКН
