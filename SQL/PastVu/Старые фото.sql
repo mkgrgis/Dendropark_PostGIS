@@ -55,5 +55,4 @@ select p.*,
   join "Бирюлёвский дендропарк: OSM"."Основная граница" "ог"
 	on st_contains("ог".geom, p."φλ₀")
   with data;
-
 -- конец
