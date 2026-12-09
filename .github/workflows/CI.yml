@@ -18,11 +18,7 @@ jobs:
     name: Разворачивание PostgreSQL, загрузка данных
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-
-      - name: tar
-        run: |
-          chmod +x ./test/*.sh -v
+      - uses: actions/checkout@v6
 
       - name: Установка PostgreSQL, библиотек для компиляции утилиты, местных стандартов вывода
         run: |
@@ -42,10 +38,8 @@ jobs:
           git submodule init
           git submodule update
           echo '!!! bytea_unzip'
-          #git clone https://github.com/mkgrgis/bytea_unzip.git;
           ( cd bytea_unzip; make USE_PGXS=1; sudo make install USE_PGXS=1;)
           echo '!!! pg_wget'
-          #git clone https://github.com/mkgrgis/pg_wget.git;
           ( cd pg_wget;     make USE_PGXS=1; sudo make install USE_PGXS=1;)
 
       - name: Компиляция pg_htmltable
@@ -70,9 +64,9 @@ jobs:
 
       - name: Скачивание артефактов провала для анализа
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
-          name: Diff_schema_${{ env.test_schema }}
+          name: res
           path: |
             test/
           retention-days: 4
